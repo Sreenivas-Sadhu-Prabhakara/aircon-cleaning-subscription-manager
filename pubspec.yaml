@@ -1,0 +1,44 @@
+name: aircon_subs
+description: "Per-unit aircon cleaning subscriptions for Philippine technicians: what each household paid for, what was actually delivered, and what is still owed. Offline, on-device."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see README > Dependencies.
+  crypto: ^3.0.6
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Bundled, not downloaded. Flutter's web engine fetches Roboto - and a Noto
+  # fallback, per character - from fonts.gstatic.com when no font family of
+  # that name is registered. This app promises it makes no network call at all,
+  # so the SDK's own Roboto is registered here under the family name "Roboto"
+  # (the name matters: the engine only stops fetching when the family it asks
+  # for is the family it finds). Its Apache-2.0 licence sits beside it.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700
+
+  assets:
+    - fonts/Roboto_LICENSE.txt
